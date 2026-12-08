@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-084747-5617-HannaA389475CubicCongruenceModThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "A formal power series $A(x)=\\sum_{n\\ge 1}a(n)x^n$ in $\\mathbb{Q}[[x]]$ is normalized here by $A(0)=0$ and $[x]A(x)=1$ and satisfies\n$$A(3x^2)=2x^2+A(x)^2-2A(x)^3.$$\nShow that a series with these properties exists and that every such series satisfies\n$$A(x)^3\\equiv A(x^3)\\pmod{3}.$$\nIn other words, for every $n\\in\\mathbb{N}=\\{0,1,2,\\ldots\\}$ there is an $m\\in\\mathbb{Z}$ with\n$$[x^n]\\bigl(A(x)^3-A(x^3)\\bigr)=3m.$$",
+          "title": "Hanna’s cubic congruence modulo 3 (OEIS A389475, Formula (4.a))",
+          "value": "The conjecture relates cubing a series to substituting the third power of the variable. For this recursively defined series, the result depends on identifying the normalized rational solution with an integral series to which Frobenius modulo 3 applies."
+        },
+        "zh": {
+          "statement": "设形式幂级数 $A(x)=\\sum_{n\\ge 1}a(n)x^n$ 取自 $\\mathbb{Q}[[x]]$，满足规范化条件 $A(0)=0$ 和 $[x]A(x)=1$，并满足\n$$A(3x^2)=2x^2+A(x)^2-2A(x)^3.$$\n证明满足这些条件的级数存在，且每个这样的级数都满足\n$$A(x)^3\\equiv A(x^3)\\pmod{3}.$$\n也就是说，对每个 $n\\in\\mathbb{N}=\\{0,1,2,\\ldots\\}$，都存在 $m\\in\\mathbb{Z}$ 使得\n$$[x^n]\\bigl(A(x)^3-A(x^3)\\bigr)=3m.$$",
+          "title": "Hanna 的三次幂模 3 同余猜想（OEIS A389475，公式 (4.a)）",
+          "value": "该猜想把级数的三次幂与变量的三次幂代入联系起来。对这个递归定义的级数，证明要先将规范化的有理系数解与整数系数级数对应起来，再应用特征 3 中的 Frobenius 恒等式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A389475, published revision #8 (27 October 2025), FORMULA (4.a) A(x)^3 == A(x^3) (mod 3) (conjecture).",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna proposed FORMULA (4.a) in 2025. TrureTuring later formalized the full conjecture in Lean. Its composition-series congruence formalization is recorded in the commit by Loning (2d1a0282329d5fc2bc91a21065046729006a9320). The adapted proof calls the result at the pinned TrureTuring revision 83f09341cbb0bcc9a12ebf34cc5329ef751faf20.",
+        "revision": "0f9507d9e6dcc806323cb4e7eb069bfbfba1226f",
+        "sha256": "e1e80921355e08519dc9dea80bb400ae275c3b662d2c1ee1477f85c05607fbdb"
+      },
+      "state": "preparing",
+      "target_digest": "d6354aadc8ea903d678bc21bdf49e316918d62e9cda1a19a832543610584b053"
+    }
+  }
 }

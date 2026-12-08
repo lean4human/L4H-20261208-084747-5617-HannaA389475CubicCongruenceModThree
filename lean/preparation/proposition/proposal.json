@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$A(0)=0$ and $[x]A(x)=1$",
+      "id": "normalization",
+      "lean_fragment": "constantCoeff A = 0 ∧ coeff 1 A = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A(3x^2)=2x^2+A(x)^2-2A(x)^3.$$",
+      "id": "generating-equation",
+      "lean_fragment": "A.subst (3 * X ^ 2) = 2 * X ^ 2 + A ^ 2 - 2 * A ^ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that a series with these properties exists",
+      "id": "normalized-series-existence",
+      "lean_fragment": "∃ A : PowerSeries ℚ, hannaA389475IsGF A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A(x)^3\\equiv A(x^3)\\pmod{3}.$$",
+      "id": "full-cube-congruence",
+      "lean_fragment": "∀ A : PowerSeries ℚ, hannaA389475IsGF A →\n      ∀ n : ℕ, ∃ m : ℤ, coeff n (A ^ 3 - A.subst (X ^ 3)) = (3 : ℚ) * (m : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0f9507d9e6dcc806323cb4e7eb069bfbfba1226f",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the generating equation and normalization, asserts existence and checks every coefficient of the cube difference for an integer multiple of three.",
+      "credit": "Paul D. Hanna added the conjecture on 26 October 2025 in revision #5 of OEIS A389475. The cited published text is revision #8 of 27 October 2025. The later TrureTuring proof is recorded in Loning's commit 2d1a0282329d5fc2bc91a21065046729006a9320 and checked at 83f09341cbb0bcc9a12ebf34cc5329ef751faf20.",
+      "motivation": "Hanna's formula (4.a) asks whether cubing the normalized generating series and substituting x³ give coefficientwise congruent results modulo three.",
+      "statement": "A formal power series $A(x)=\\sum_{n\\ge 1}a(n)x^n$ in $\\mathbb{Q}[[x]]$ is normalized here by $A(0)=0$ and $[x]A(x)=1$ and satisfies\n$$A(3x^2)=2x^2+A(x)^2-2A(x)^3.$$\nShow that a series with these properties exists and that every such series satisfies\n$$A(x)^3\\equiv A(x^3)\\pmod{3}.$$\nIn other words, for every $n\\in\\mathbb{N}=\\{0,1,2,\\ldots\\}$ there is an $m\\in\\mathbb{Z}$ with\n$$[x^n]\\bigl(A(x)^3-A(x^3)\\bigr)=3m.$$",
+      "title": "Hanna’s cubic congruence modulo 3 (OEIS A389475, Formula (4.a))"
+    },
+    "zh": {
+      "contribution": "冻结目标写出生成方程及规范化条件，要求解存在，并要求三次幂与代入所得级数之差的每个系数均为 3 的整数倍。",
+      "credit": "Paul D. Hanna 于 2025 年 10 月 26 日在 OEIS A389475 第 5 号修订加入此猜想，所引公开文本为 10 月 27 日的第 8 号修订。后续 TrureTuring 形式化见 Loning 的提交 2d1a0282329d5fc2bc91a21065046729006a9320，复核固定在提交 83f09341cbb0bcc9a12ebf34cc5329ef751faf20。",
+      "motivation": "Hanna 的公式 (4.a) 询问规范化生成级数的三次幂与代入 x³ 所得级数是否逐项模 3 同余。",
+      "statement": "设形式幂级数 $A(x)=\\sum_{n\\ge 1}a(n)x^n$ 取自 $\\mathbb{Q}[[x]]$，满足规范化条件 $A(0)=0$ 和 $[x]A(x)=1$，并满足\n$$A(3x^2)=2x^2+A(x)^2-2A(x)^3.$$\n证明满足这些条件的级数存在，且每个这样的级数都满足\n$$A(x)^3\\equiv A(x^3)\\pmod{3}.$$\n也就是说，对每个 $n\\in\\mathbb{N}=\\{0,1,2,\\ldots\\}$，都存在 $m\\in\\mathbb{Z}$ 使得\n$$[x^n]\\bigl(A(x)^3-A(x^3)\\bigr)=3m.$$",
+      "title": "Hanna 的三次幂模 3 同余猜想（OEIS A389475，公式 (4.a)）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-084747-5617-HannaA389475CubicCongruenceModThree",
+  "review_scope": {
+    "boundary_cases": "Index zero has difference zero and witness zero. The source's expansion also verifies the first two normalization coefficients directly.",
+    "correspondence": {
+      "conclusion": "There is a normalized series, and for every normalized series A the coefficient of A³−A(X³) is divisible by three at each natural index.",
+      "correspondence": "The normalized solution is unique over ℚ, since at degree n+1 the residual determines a(n) with diagonal −2. Integrality follows by the mod-two residual identity, so it is the integer sequence defined by the entry. The frozen formulation applies the source's assertion to that series with full coefficient quantification.",
+      "definitions": "PowerSeries ℚ models ordinary formal series. The two substitution arguments are 3X² and X³. The congruence witness is an integer.",
+      "hypotheses": "The %F preamble, %O offset and %e example give constant coefficient zero and linear coefficient one. Formula (1) supplies the only other defining condition.",
+      "reviewer": "site-review-t4mAEOXK9Jly1SvPM4snZ-X67YRve4rdcjk8Rd6inno",
+      "scope": "A389475 (4.a). Formula (4.b) concerns A² and X²+2A(X³) and has its own publication. The other Hanna entries A389474 and A389472 define different generating series.",
+      "source_statement": "Paul D. Hanna, OEIS A389475, published revision #8. Formula (1) defines the generating equation and formula (4.a) states the cubic congruence."
+    },
+    "dependencies": "OEIS A389475 revision #8 and revision history. The frozen Target.lean imports Mathlib power-series substitution. The later Lean settlement is TrureTuring's fully qualified result at 83f09341cbb0bcc9a12ebf34cc5329ef751faf20.",
+    "domains": "Formal power series over ℚ, natural coefficient indices starting at 0, and integer congruence witnesses.",
+    "nonvacuity": "Existence is explicit. The pinned Lean proof constructs a normalized integral series, maps it to ℚ and identifies every candidate with it.",
+    "preparer": "site-publication-0f9507d9e6dcc806323cb4e7eb069bfbfba1226f",
+    "reviewer": "site-review-t4mAEOXK9Jly1SvPM4snZ-X67YRve4rdcjk8Rd6inno",
+    "source_sha256": "e1e80921355e08519dc9dea80bb400ae275c3b662d2c1ee1477f85c05607fbdb",
+    "target_digest": "d6354aadc8ea903d678bc21bdf49e316918d62e9cda1a19a832543610584b053"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A389475, published revision #8 (27 October 2025), FORMULA (4.a) A(x)^3 == A(x^3) (mod 3) (conjecture).",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna proposed FORMULA (4.a) in 2025. TrureTuring later formalized the full conjecture in Lean. Its composition-series congruence formalization is recorded in the commit by Loning (2d1a0282329d5fc2bc91a21065046729006a9320). The adapted proof calls the result at the pinned TrureTuring revision 83f09341cbb0bcc9a12ebf34cc5329ef751faf20.",
+    "revision": "0f9507d9e6dcc806323cb4e7eb069bfbfba1226f",
+    "sha256": "e1e80921355e08519dc9dea80bb400ae275c3b662d2c1ee1477f85c05607fbdb"
+  },
+  "source_digest": "e1e80921355e08519dc9dea80bb400ae275c3b662d2c1ee1477f85c05607fbdb",
+  "sources": {
+    "README.md": {
+      "sha256": "e1e80921355e08519dc9dea80bb400ae275c3b662d2c1ee1477f85c05607fbdb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Substitution\n\nopen PowerSeries\n\n/-- The normalization and generating equation of OEIS A389475. -/\ndef hannaA389475IsGF (A : PowerSeries ℚ) : Prop :=\n  constantCoeff A = 0 ∧ coeff 1 A = 1 ∧\n    A.subst (3 * X ^ 2) = 2 * X ^ 2 + A ^ 2 - 2 * A ^ 3\n\n/-- OEIS A389475, FORMULA (4.a), as a congruence at every coefficient. -/\ndef wishpool_target_prop : Prop :=\n  (∃ A : PowerSeries ℚ, hannaA389475IsGF A) ∧\n    ∀ A : PowerSeries ℚ, hannaA389475IsGF A →\n      ∀ n : ℕ, ∃ m : ℤ, coeff n (A ^ 3 - A.subst (X ^ 3)) = (3 : ℚ) * (m : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "d6354aadc8ea903d678bc21bdf49e316918d62e9cda1a19a832543610584b053"
+  },
+  "target_id": "proposition"
+}

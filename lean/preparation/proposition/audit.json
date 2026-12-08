@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero series fails coeff 1 A = 1. The remaining displayed terms are determined by the equation.",
+      "clause": "normalization",
+      "conclusion": "The two equalities encode exactly the constant and linear coefficients of the source series.",
+      "definitions": "constantCoeff and coeff 1 read the coefficients of x⁰ and x¹.",
+      "dependencies": "OEIS A389475 revision #8, %F preamble, %O and %e. PowerSeries supplies both coefficient maps.",
+      "hypotheses": "The sum starts at n=1 and the displayed coefficient of x is one.",
+      "nonvacuity": "The pinned Lean theorem constructs an integral series with these two coefficients and maps it to ℚ.",
+      "quantifiers": "Both coefficient equalities apply to each candidate A in PowerSeries ℚ.",
+      "scope_and_credit": "Paul D. Hanna describes the normalized A389475 series. This normalization is shared by formulas (4.a) and (4.b).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree two the two sides are both 3 under the stated normalization. Degrees zero and one agree.",
+      "clause": "generating-equation",
+      "conclusion": "The Lean equality preserves both sides and every sign and numerical coefficient of formula (1).",
+      "definitions": "A.subst (3 * X ^ 2) substitutes the inner series 3X² into A. Square and cube are formal series powers.",
+      "dependencies": "OEIS A389475 revision #8, formula (1). Mathlib.RingTheory.PowerSeries.Substitution supplies substitution.",
+      "hypotheses": "The inner series 3X² has zero constant coefficient, so formal substitution is defined coefficient by coefficient.",
+      "nonvacuity": "At degree n+1 for n≥2 the residual has diagonal coefficient −2 in a(n). Modulo two the residual is P(X²)−P², so the triangular construction yields an integral solution.",
+      "quantifiers": "The equality of formal series constrains every coefficient of each candidate.",
+      "scope_and_credit": "Hanna's A389475 equation fixes the series in (4.a). The separately registered A389474 formulas use a different equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Strong induction on the coefficient index uses the normalized base degrees zero and one and the diagonal −2 at each subsequent step.",
+      "clause": "normalized-series-existence",
+      "conclusion": "Existence makes the subsequent universal implication substantive.",
+      "definitions": "hannaA389475IsGF combines normalization and the generating equation.",
+      "dependencies": "OEIS A389475 revision #8, %e and formula (1). The pinned upstream builds existence by integral lifting and uniqueness over ℚ.",
+      "hypotheses": "The implicit generating-function description and displayed series identify the intended object.",
+      "nonvacuity": "The pinned result proves existence. The separate Lean check verifies that every normalized rational solution is the image of the same integral series.",
+      "quantifiers": "The first conjunct supplies an actual normalized rational formal series.",
+      "scope_and_credit": "The integer sequence comes from Hanna's entry. The later Lean proof records the normalized construction in the TrureTuring formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient vanishes on both sides. There is no upper degree bound.",
+      "clause": "full-cube-congruence",
+      "conclusion": "Every coefficient of A³−A(X³) is in 3ℤ, yielding the affirmative statement of (4.a).",
+      "definitions": "A.subst (X ^ 3) gives A(X³). The map_sub identity moves coeff n through the subtraction, and 3 times a cast integer expresses divisibility in the source.",
+      "dependencies": "OEIS A389475 revision #8, formula (4.a). The pinned upstream uses the integral construction followed by Frobenius in characteristic three.",
+      "hypotheses": "Each A satisfies both normalization equations and formula (1).",
+      "nonvacuity": "The upstream result first exhibits the normalized solution and then proves the coefficient assertion for every normalized solution.",
+      "quantifiers": "For each normalized solution and every n in ℕ, the coefficient difference has an integer witness m, which may depend on A and n.",
+      "scope_and_credit": "Paul D. Hanna added (4.a) in revision #5 on 26 October 2025. TrureTuring's proof was added later in Loning's commit 2d1a0282329d5fc2bc91a21065046729006a9320. Formula (4.b) is the separate square-congruence clause.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "696b4081ff690945edeeac5540a53c2af73eb356511fc9918e7e0857b3bb33d2",
+  "repository": "lean4human/L4H-20261208-084747-5617-HannaA389475CubicCongruenceModThree",
+  "reviewer_operation": "site-review-t4mAEOXK9Jly1SvPM4snZ-X67YRve4rdcjk8Rd6inno",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed OEIS text describes a series starting at x, gives formula (1), and marks (4.a) as a conjecture. The frozen English and Chinese statements preserve the normalization, generating equation and coefficientwise congruence. At every n≥2 the coefficient in degree n+1 determines a(n), with coefficient −2. The residual is zero modulo two on integral series by Frobenius, yielding an integral solution of the same recursion, and the diagonal gives uniqueness over ℚ. Thus the quantified rational solution is the source's integer series and the existential conjunct records its implicit existence. The integer witness encodes the source's modulo-three assertion at all degrees including zero. Formula (4.b) is the source's separately named square congruence. Revision #5 credits Paul D. Hanna with both lines, revision #8 preserves them, and the later TrureTuring source explicitly identifies the complete (4.a) theorem.",
+  "source_digest": "e1e80921355e08519dc9dea80bb400ae275c3b662d2c1ee1477f85c05607fbdb",
+  "target_id": "proposition"
+}

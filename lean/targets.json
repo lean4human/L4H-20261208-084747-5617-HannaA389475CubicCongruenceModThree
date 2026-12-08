@@ -24,6 +24,30 @@
           "value": "该猜想把级数的三次幂与变量的三次幂代入联系起来。对这个递归定义的级数，证明要先将规范化的有理系数解与整数系数级数对应起来，再应用特征 3 中的 Frobenius 恒等式。"
         }
       },
+      "review": {
+        "boundary_cases": "Index zero has difference zero and witness zero. The source's expansion also verifies the first two normalization coefficients directly.",
+        "correspondence": {
+          "conclusion": "There is a normalized series, and for every normalized series A the coefficient of A³−A(X³) is divisible by three at each natural index.",
+          "correspondence": "The normalized solution is unique over ℚ, since at degree n+1 the residual determines a(n) with diagonal −2. Integrality follows by the mod-two residual identity, so it is the integer sequence defined by the entry. The frozen formulation applies the source's assertion to that series with full coefficient quantification.",
+          "definitions": "PowerSeries ℚ models ordinary formal series. The two substitution arguments are 3X² and X³. The congruence witness is an integer.",
+          "hypotheses": "The %F preamble, %O offset and %e example give constant coefficient zero and linear coefficient one. Formula (1) supplies the only other defining condition.",
+          "reviewer": "site-review-t4mAEOXK9Jly1SvPM4snZ-X67YRve4rdcjk8Rd6inno",
+          "scope": "A389475 (4.a). Formula (4.b) concerns A² and X²+2A(X³) and has its own publication. The other Hanna entries A389474 and A389472 define different generating series.",
+          "source_statement": "Paul D. Hanna, OEIS A389475, published revision #8. Formula (1) defines the generating equation and formula (4.a) states the cubic congruence."
+        },
+        "dependencies": "OEIS A389475 revision #8 and revision history. The frozen Target.lean imports Mathlib power-series substitution. The later Lean settlement is TrureTuring's fully qualified result at 83f09341cbb0bcc9a12ebf34cc5329ef751faf20.",
+        "domains": "Formal power series over ℚ, natural coefficient indices starting at 0, and integer congruence witnesses.",
+        "evidence": {
+          "audit_sha256": "3476faa0327b9470c74e4123eb82983973a7dca6951e9f5b69f0025a25d2c3b5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "696b4081ff690945edeeac5540a53c2af73eb356511fc9918e7e0857b3bb33d2"
+        },
+        "nonvacuity": "Existence is explicit. The pinned Lean proof constructs a normalized integral series, maps it to ℚ and identifies every candidate with it.",
+        "preparer": "site-publication-0f9507d9e6dcc806323cb4e7eb069bfbfba1226f",
+        "reviewer": "site-review-t4mAEOXK9Jly1SvPM4snZ-X67YRve4rdcjk8Rd6inno",
+        "source_sha256": "e1e80921355e08519dc9dea80bb400ae275c3b662d2c1ee1477f85c05607fbdb",
+        "target_digest": "d6354aadc8ea903d678bc21bdf49e316918d62e9cda1a19a832543610584b053"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "0f9507d9e6dcc806323cb4e7eb069bfbfba1226f",
         "sha256": "e1e80921355e08519dc9dea80bb400ae275c3b662d2c1ee1477f85c05607fbdb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d6354aadc8ea903d678bc21bdf49e316918d62e9cda1a19a832543610584b053"
     }
   }
